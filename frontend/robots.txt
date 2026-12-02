@@ -1,0 +1,17 @@
+# robots.txt 
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /api/
+Disallow: /uploads/temp/
+
+Sitemap: https://urbanrobe.com/sitemap.xml
+Host: https://urbanrobe.com
+
+# Запрещаем индексацию админ-панели
+User-agent: Googlebot
+Disallow: /admin.html
+
+User-agent: Yandex
+Disallow: /admin.html

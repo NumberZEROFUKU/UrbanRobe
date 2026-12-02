@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>urbanROBE | Вход</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo" onclick="location.href='index.html'">
+            <h1>urban<span>ROBE</span></h1>
+        </div>
+        <nav class="nav-tabs">
+            <a href="index.html" class="nav-tab">Главная</a>
+            <a href="catalog.html" class="nav-tab">Каталог</a>
+            <a href="contacts.html" class="nav-tab">Контакты</a>
+        </nav>
+        <div class="cart-icon">
+            <a href="basket.html" class="cart-link">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section style="max-width: 400px; margin: 50px auto; padding: 2rem;">
+            <div style="background: #1a1a1a; padding: 2rem; border-radius: 20px; border: 2px solid #9c27b0;">
+                <h2 style="color: #bb86fc; text-align: center; margin-bottom: 2rem;">
+                    <i class="fas fa-sign-in-alt"></i> Вход
+                </h2>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="loginEmail" required placeholder="admin@urbanrobe.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-key"></i> Пароль</label>
+                        <input type="password" id="loginPassword" required placeholder="******">
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" style="width: 100%;">
+                        <i class="fas fa-sign-in-alt"></i> Войти
+                    </button>
+                    
+                    <div style="text-align: center; margin-top: 1rem;">
+                        <a href="register.html" style="color: #bb86fc;">Нет аккаунта? Зарегистрироваться</a>
+                    </div>
+                </form>
+                
+                <div id="errorMessage" style="color: #dc3545; text-align: center; margin-top: 1rem; display: none;">
+                    Неверный email или пароль
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 urbanROBE. Все права защищены.</p>
+    </footer>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="js/cart.js"></script>
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+        
+        function showNotification(message, isSuccess) {
+            const notification = document.getElementById('notification');
+            if (!notification) return;
+            notification.textContent = message;
+            notification.style.background = isSuccess ? '#28a745' : '#dc3545';
+            notification.classList.add('show');
+            setTimeout(() => notification.classList.remove('show'), 3000);
+        }
+        
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            try {
+                const response = await fetch(`${API_URL}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(data.error || 'Неверный email или пароль');
+                }
+                
+                localStorage.setItem('authToken', data.token);
+                localStorage.setItem('user', JSON.stringify(data.user));
+                
+                showNotification('Вход выполнен успешно!', true);
+                
+                if (data.user.role === 'admin') {
+                    window.location.href = 'admin.html';
+                } else {
+                    window.location.href = 'profile.html';
+                }
+                
+            } catch (error) {
+                document.getElementById('errorMessage').style.display = 'block';
+                showNotification(error.message, false);
+            }
+        });
+    </script>
+</body>
+</html>

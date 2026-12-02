@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>urbanROBE | Каталог</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👕</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👕</text></svg>">
+    <meta name="author" content="urbanROBE">
+    <meta name="copyright" content="urbanROBE">
+    <meta name="language" content="ru">
+    <meta name="geo.placename" content="Russia">
+    <meta name="geo.region" content="RU">
+    <meta name="format-detection" content="telephone=no">
+</head>
+<body>
+    <header>
+        <div class="logo" onclick="location.href='index.html'">
+            <h1>urban<span>ROBE</span></h1>
+        </div>
+        
+        <nav class="nav-tabs">
+            <a href="index.html" class="nav-tab">Главная</a>
+            <a href="catalog.html" class="nav-tab active">Каталог</a>
+            <a href="contacts.html" class="nav-tab">Обратная связь</a>
+            <a href="profile.html" class="nav-tab">Профиль</a>
+        </nav>
+
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" id="search-input" placeholder="Поиск по названию... (нажмите /)">
+        </div>
+
+        <div class="cart-icon">
+            <a href="basket.html" class="cart-link">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section class="filter-section">
+            <div class="filters">
+                <select id="category-filter">
+                    <option value="all">Все категории</option>
+                    <option value="Футболки">Футболки</option>
+                    <option value="Джинсы">Джинсы</option>
+                    <option value="Куртки">Куртки</option>
+                    <option value="Платья">Платья</option>
+                    <option value="Худи">Худи и спорт</option>
+                    <option value="Аксессуары">Аксессуары</option>
+                </select>
+                <input type="number" id="price-min" placeholder="Цена от" min="0" step="500">
+                <input type="number" id="price-max" placeholder="Цена до" min="0" step="500">
+                <button id="apply-filter" class="filter-btn">Применить</button>
+            </div>
+            <div class="sort">
+                <label for="sort">Сортировка:</label>
+                <select id="sort">
+                    <option value="default">По умолчанию</option>
+                    <option value="price-asc">Цена (сначала дешёвые)</option>
+                    <option value="price-desc">Цена (сначала дорогие)</option>
+                    <option value="name-asc">По названию (А-Я)</option>
+                </select>
+            </div>
+        </section>
+
+        <div id="product-list" class="product-grid"></div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 urbanROBE. Все права защищены.</p>
+    </footer>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/catalog.js"></script>
+</body>
+</html>

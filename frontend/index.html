@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>urbanROBE | Главная</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👕</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👕</text></svg>">
+    <meta name="author" content="urbanROBE">
+    <meta name="copyright" content="urbanROBE">
+    <meta name="language" content="ru">
+    <meta name="geo.placename" content="Russia">
+    <meta name="geo.region" content="RU">
+    <meta name="format-detection" content="telephone=no">
+</head>
+<body>
+
+    <header>
+        <div class="logo" onclick="location.href='index.html'">
+            <h1>urban<span>ROBE</span></h1>
+        </div>
+
+        <nav class="nav-tabs">
+            <a href="index.html" class="nav-tab active">Главная</a>
+            <a href="catalog.html" class="nav-tab">Каталог</a>
+            <a href="contacts.html" class="nav-tab">Обратная связь</a>
+            <a href="profile.html" class="nav-tab">Профиль</a>
+        </nav>
+
+        <div class="cart-icon">
+            <a href="basket.html" class="cart-link">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>urbanROBE</h2>
+            <p>Одежда, в которой чувствуешь себя собой</p>
+        </section>
+
+        <section class="about-section">
+            <h2 class="section-title">О нашей компании</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>Мы — молодая команда энтузиастов, создающая стильную и качественную одежду для повседневной жизни. Наша миссия — помочь вам выражать свою индивидуальность через комфортные и современные вещи.</p>
+                    <p>Вся наша одежда создаётся из натуральных материалов с заботой о планете. Мы следим за каждым этапом производства, чтобы вы получали только лучшее.</p>
+                    <p>urbanROBE — это больше, чем просто одежда. Это сообщество людей, ценящих свободу, качество и уникальный стиль.</p>
+                </div>
+                <div class="about-features">
+                    <div class="feature">
+                        <i class="fas fa-leaf"></i>
+                        <div>
+                            <h3>Экологичность</h3>
+                            <p>Используем только натуральные ткани и безопасные красители</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-truck"></i>
+                        <div>
+                            <h3>Быстрая доставка</h3>
+                            <p>Отправляем заказы в день оформления по всей России</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-undo-alt"></i>
+                        <div>
+                            <h3>Лёгкий возврат</h3>
+                            <p>Примерка до 14 дней, бесплатный возврат при необходимости</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-heart"></i>
+                        <div>
+                            <h3>Индивидуальный подход</h3>
+                            <p>Помогаем подобрать образ под ваш стиль и предпочтения</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 urbanROBE. Все права защищены.</p>
+    </footer>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

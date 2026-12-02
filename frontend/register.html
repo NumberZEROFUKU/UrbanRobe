@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>urbanROBE | Регистрация</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo" onclick="location.href='index.html'">
+            <h1>urban<span>ROBE</span></h1>
+        </div>
+        <nav class="nav-tabs">
+            <a href="index.html" class="nav-tab">Главная</a>
+            <a href="catalog.html" class="nav-tab">Каталог</a>
+            <a href="contacts.html" class="nav-tab">Контакты</a>
+        </nav>
+        <div class="cart-icon">
+            <a href="basket.html" class="cart-link">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section style="max-width: 500px; margin: 50px auto; padding: 2rem;">
+            <div style="background: #1a1a1a; padding: 2rem; border-radius: 20px; border: 2px solid #9c27b0;">
+                <h2 style="color: #bb86fc; text-align: center; margin-bottom: 2rem;">
+                    <i class="fas fa-user-plus"></i> Регистрация
+                </h2>
+                
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email *</label>
+                        <input type="email" id="regEmail" required placeholder="example@mail.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> ФИО</label>
+                        <input type="text" id="regFullName" placeholder="Иванов Иван Иванович">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-phone"></i> Телефон</label>
+                        <input type="tel" id="regPhone" placeholder="+7 (999) 123-45-67">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-map-marker-alt"></i> Адрес</label>
+                        <input type="text" id="regAddress" placeholder="г. Москва, ул. Тверская, д. 15">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-key"></i> Пароль *</label>
+                        <input type="password" id="regPassword" required minlength="6" placeholder="Не менее 6 символов">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-key"></i> Подтверждение пароля *</label>
+                        <input type="password" id="regConfirmPassword" required placeholder="Повторите пароль">
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" style="width: 100%;">
+                        <i class="fas fa-user-plus"></i> Зарегистрироваться
+                    </button>
+                    
+                    <div style="text-align: center; margin-top: 1rem;">
+                        <a href="login.html" style="color: #bb86fc;">Уже есть аккаунт? Войти</a>
+                    </div>
+                </form>
+                
+                <div id="errorMessage" style="color: #dc3545; text-align: center; margin-top: 1rem; display: none;"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 urbanROBE. Все права защищены.</p>
+    </footer>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="js/cart.js"></script>
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+        
+        function showNotification(message, isSuccess) {
+            const notification = document.getElementById('notification');
+            if (!notification) return;
+            notification.textContent = message;
+            notification.style.background = isSuccess ? '#28a745' : '#dc3545';
+            notification.classList.add('show');
+            setTimeout(() => notification.classList.remove('show'), 3000);
+        }
+        
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('regEmail').value.trim();
+            const fullName = document.getElementById('regFullName').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            const address = document.getElementById('regAddress').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                showNotification('Пароли не совпадают', false);
+                return;
+            }
+            
+            if (password.length < 6) {
+                showNotification('Пароль должен быть не менее 6 символов', false);
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email,
+                        password,
+                        full_name: fullName,
+                        phone,
+                        address
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(data.error || 'Ошибка регистрации');
+                }
+                
+                showNotification('Регистрация успешна! Теперь войдите в аккаунт.', true);
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+                
+            } catch (error) {
+                showNotification(error.message, false);
+            }
+        });
+    </script>
+</body>
+</html>

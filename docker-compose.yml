@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: urbanrobe_postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+      POSTGRES_DB: urbanrobe
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - urbanrobe_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Бэкенд на Node.js
+  backend:
+    build: ./backend
+    container_name: urbanrobe_backend
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: Startsaw1S
+      DB_NAME: studying
+      JWT_SECRET: docker_secret_key_2025
+      PORT: 3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - urbanrobe_network
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+
+  # Фронтенд на Nginx
+  frontend:
+    build: ./frontend
+    container_name: urbanrobe_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - urbanrobe_network
+
+volumes:
+  postgres_data:
+
+networks:
+  urbanrobe_network:
+    driver: bridge
