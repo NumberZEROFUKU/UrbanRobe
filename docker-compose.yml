@@ -29,8 +29,8 @@ services:
       DB_HOST: postgres
       DB_PORT: 5432
       DB_USER: postgres
-      DB_PASSWORD: Startsaw1S
-      DB_NAME: studying
+      DB_PASSWORD: your DB password
+      DB_NAME: your DB name
       JWT_SECRET: docker_secret_key_2025
       PORT: 3000
     ports:
